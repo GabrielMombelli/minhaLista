@@ -1,17 +1,21 @@
-import { StatusBar } from 'expo-status-bar';
 import { useState } from 'react';
-import { StyleSheet, Text, View, Button, FlatList, TextInput } from 'react-native';
+import { StyleSheet, Text, View, Button} from 'react-native';
+import { FlatList, TextInput } from 'react-native-web';
 
 export default function App() {
 
   const [nome, setNome] = useState('')
+  const [minhaLista, setMinhaLista] = useState([])
 
+  function adicionarContato() {
+    const novoContato = {
+      id: Math.random().toString(),
+      nome: nome
+    }
 
-  const minhaLista = [
-    {id: 1, nome: 'João', cpf: '000.000.000-00'},
-    {id: 2, nome: 'Maria', cpf: '032.000.000-00'},
-    {id: 3, nome: 'Pedro', cpf: '005.200.000-00'},
-  ]
+    setMinhaLista([novoContato, ...minhaLista])
+    setNome('')
+  }
 
   return (
 
@@ -22,8 +26,13 @@ export default function App() {
 
       <TextInput
         placeholder='Digite seu nome'
-        value=''
+        value={nome}
         onChangeText={setNome}
+      />
+
+      <Button
+        title='Adicionar Contato'
+        onPress={adicionarContato}
       />
 
       <FlatList
